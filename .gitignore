@@ -1,0 +1,4 @@
+config.json
+printer_bot.log
+__pycache__/
+bin/SumatraPDF-settings.txt

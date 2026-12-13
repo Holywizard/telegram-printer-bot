@@ -218,9 +218,9 @@ def run_bot(bot_token: str, admin_id: int, sumatra_path: str, printer_name: str 
             send_to(chat_id, f"Allowed user {target_id}. Total allowed: {len(users)}")
             return True
 
-        if cmd == "/revoke":
+        if cmd == "/remove":
             if len(parts) < 2:
-                send_to(chat_id, "Usage: /revoke <telegram_user_id>")
+                send_to(chat_id, "Usage: /remove <telegram_user_id>")
                 return True
             try:
                 target_id = int(parts[1])
@@ -229,10 +229,10 @@ def run_bot(bot_token: str, admin_id: int, sumatra_path: str, printer_name: str 
                 return True
             removed, _ = remove_allowed_user(target_id)
             if target_id == admin_id:
-                send_to(chat_id, "Admin ID cannot be revoked.")
+                send_to(chat_id, "Admin ID cannot be removed.")
             elif removed:
-                logging.info("Admin %s revoked user %s", admin_id, target_id)
-                send_to(chat_id, f"Revoked access for user {target_id}.")
+                logging.info("Admin %s removed user %s", admin_id, target_id)
+                send_to(chat_id, f"removed access for user {target_id}.")
             else:
                 send_to(chat_id, f"User {target_id} was not in allowed list.")
             return True
@@ -308,7 +308,7 @@ def run_bot(bot_token: str, admin_id: int, sumatra_path: str, printer_name: str 
                     "/printers — list available printers and active target\n"
                     "/printer <name> or /printer default — switch target printer\n"
                     "/allow <id> — grant print access to a Telegram user ID\n"
-                    "/revoke <id> — remove a user's print access\n"
+                    "/remove <id> — remove a user's print access\n"
                     "/users — list allowed user IDs",
                 )
             else:
